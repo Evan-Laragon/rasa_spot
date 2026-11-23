@@ -5,19 +5,19 @@ function getRestaurants(): array
     return [
         [
             'name' => 'CW Coffee Gajah Mada',
-            'image' => 'cw-coffee.png',
+            'image' => 'home/cw-coffee.png',
             'rating' => '4.7',
             'reviews' => '980',
         ],
         [
             'name' => 'Mie Gacoan Karya Baru',
-            'image' => 'mie-gacoan.png',
+            'image' => 'home/mie-gacoan.png',
             'rating' => '4.7',
             'reviews' => '980',
         ],
         [
             'name' => 'KFC Karya Baru',
-            'image' => 'KFC.png',
+            'image' => 'home/KFC.png',
             'rating' => '4.7',
             'reviews' => '980',
         ],
@@ -27,11 +27,11 @@ function getRestaurants(): array
 function getPaymentMethods(): array
 {
     return [
-        'Visa.png',
-        'master.png',
-        'bca.png',
-        'qris.png',
-        'seabank.png',
-        'Mandiri.png',
+        'payments/Visa.png',
+        'payments/master.png',
+        'payments/bca.png',
+        'payments/qris.png',
+        'payments/seabank.png',
+        'payments/Mandiri.png',
     ];
 }

@@ -1,9 +1,13 @@
 <?php
 require_once __DIR__ . '/../config/app.php';
+require_once __DIR__ . '/../middleware/auth.php';
+require_once __DIR__ . '/../middleware/security-headers.php';
 require_once __DIR__ . '/../repositories/home-repository.php';
+require_once __DIR__ . '/../repositories/settings-repository.php';
 
- $restaurants = getRestaurants();
- $payments = getPaymentMethods();
+$restaurants = getRestaurants();
+$payments = getPaymentMethods();
+$settings = getSettings();
 $currentPage = 'home';
 ?>
 <!DOCTYPE html>
@@ -18,8 +22,9 @@ $currentPage = 'home';
     <link rel="stylesheet" href="<?= e(app_url('styles/components/sidebar.css')) ?>">
     <link rel="stylesheet" href="<?= e(app_url('styles/components/footer.css')) ?>">
     <link rel="stylesheet" href="<?= e(app_url('styles/pages/home.css')) ?>">
+    <link rel="stylesheet" href="<?= e(app_url('styles/themes.css')) ?>">
 </head>
-<body>
+<body data-theme="<?= e($settings['theme']) ?>">
     <div class="app-container">
         <div class="main-layout">
             <?php require __DIR__ . '/../components/sidebar.php'; ?>
@@ -32,7 +37,7 @@ $currentPage = 'home';
                     </a>
                     <div class="header-icons">
                         <button class="icon-btn" type="button" aria-label="Notifikasi">
-                            <img src="<?= e(app_url('assets/image/bell-03.png')) ?>" alt="">
+                            <img src="<?= e(app_url('assets/image/home/bell-03.png')) ?>" alt="">
                         </button>
                         <button class="icon-btn favorite-btn" type="button" aria-label="Favorit">
                             <i class="fa-solid fa-heart" aria-hidden="true"></i>
@@ -41,7 +46,7 @@ $currentPage = 'home';
                 </header>
 
                 <div class="banner-container">
-                    <img src="<?= e(app_url('assets/image/RasaSpotBanner.jpg')) ?>" alt="Promo RasaSpot">
+                    <img src="<?= e(app_url('assets/image/home/RasaSpotBanner.jpg')) ?>" alt="Promo RasaSpot">
                 </div>
 
                 <section aria-labelledby="restaurant-heading">

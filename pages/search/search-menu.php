@@ -1,8 +1,12 @@
 <?php
 require_once __DIR__ . '/../../config/app.php';
+require_once __DIR__ . '/../../middleware/auth.php';
+require_once __DIR__ . '/../../middleware/security-headers.php';
 require_once __DIR__ . '/../../repositories/menu-repository.php';
+require_once __DIR__ . '/../../repositories/settings-repository.php';
 require_once __DIR__ . '/../../validations/search-validation.php';
 
+$settings = getSettings();
 $searchRequest = getSearchRequest($_GET);
 $searchResult = validateSearch($searchRequest);
 $query = $searchResult['value'];
@@ -20,8 +24,9 @@ $currentPage = 'search';
     <link rel="stylesheet" href="<?= e(app_url('styles/base.css')) ?>">
     <link rel="stylesheet" href="<?= e(app_url('styles/components/sidebar.css')) ?>">
     <link rel="stylesheet" href="<?= e(app_url('styles/pages/search-menu.css')) ?>">
+    <link rel="stylesheet" href="<?= e(app_url('styles/themes.css')) ?>">
 </head>
-<body>
+<body data-theme="<?= e($settings['theme']) ?>">
     <div class="app-container">
         <main class="main-layout">
             <?php require __DIR__ . '/../../components/sidebar.php'; ?>
@@ -65,7 +70,7 @@ $currentPage = 'search';
                                 <p class="menu-price"><?= e($menu['price']) ?></p>
                             </div>
                             <button class="btn-add" type="button" aria-label="Tambah <?= e($menu['name']) ?> ke keranjang">
-                                <img src="<?= e(app_url('assets/image/tombol plus orange.png')) ?>" alt="">
+                                <img src="<?= e(app_url('assets/image/search/tombol plus orange.png')) ?>" alt="">
                             </button>
                         </article>
                     <?php endforeach; ?>

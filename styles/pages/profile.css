@@ -11,6 +11,26 @@
     font-weight: 700;
 }
 
+.profile-message {
+    max-width: 600px;
+    margin: -12px 0 24px;
+    padding: 12px 14px;
+    border: 1px solid;
+    border-radius: 4px;
+}
+
+.profile-message.success-message {
+    border-color: #86c99b;
+    background: #effaf2;
+    color: #236b37;
+}
+
+.profile-message.error-message {
+    border-color: #f0a2a2;
+    background: #fff1f1;
+    color: #a52c2c;
+}
+
 .profile-header-info {
     display: flex;
     align-items: center;
@@ -67,6 +87,26 @@
 
 .form-group input:focus {
     box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+}
+
+.field-error {
+    display: block;
+    margin-top: 6px;
+    color: #b42318;
+    font-size: 13px;
+}
+
+.password-section-title {
+    margin: 36px 0 4px;
+    color: #1a1a1a;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.password-help {
+    margin: 0 0 20px;
+    color: #666;
+    font-size: 14px;
 }
 
 .form-action {

@@ -1,0 +1,61 @@
+body[data-theme='dark'] {
+    background: #171717;
+    color: #f2f2f2;
+}
+
+body[data-theme='dark'] .app-container,
+body[data-theme='dark'] .sidebar,
+body[data-theme='dark'] .content-area,
+body[data-theme='dark'] .profile-content,
+body[data-theme='dark'] .settings-content {
+    background-color: #242424;
+    color: #f2f2f2;
+}
+
+body[data-theme='dark'] .sidebar {
+    border-color: #555;
+}
+
+body[data-theme='dark'] .user-profile,
+body[data-theme='dark'] .page-title,
+body[data-theme='dark'] .section-title,
+body[data-theme='dark'] .profile-title,
+body[data-theme='dark'] .settings-title,
+body[data-theme='dark'] .resto-title,
+body[data-theme='dark'] .menu-title,
+body[data-theme='dark'] .menu-price,
+body[data-theme='dark'] .setting-label {
+    color: #f2f2f2;
+}
+
+body[data-theme='dark'] .resto-card,
+body[data-theme='dark'] .menu-card,
+body[data-theme='dark'] .setting-row,
+body[data-theme='dark'] .setting-disclosure,
+body[data-theme='dark'] .filter-box-wrapper {
+    border-color: #555;
+    background-color: #303030;
+}
+
+body[data-theme='dark'] .form-group input,
+body[data-theme='dark'] .switch-slider {
+    border-color: #777;
+    background-color: #303030;
+    color: #f2f2f2;
+}
+
+body[data-theme='dark'] .footer-container {
+    border-color: #555;
+    background-color: #202020;
+}
+
+body[data-theme='dark'] .footer-col h2,
+body[data-theme='dark'] .footer-col h3,
+body[data-theme='dark'] .footer-col h4,
+body[data-theme='dark'] .footer-col li {
+    color: #e8e8e8;
+}
+
+body[data-theme='dark'] .disclosure-content {
+    color: #ccc;
+}
