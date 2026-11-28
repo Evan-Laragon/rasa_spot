@@ -2,26 +2,15 @@
 
 function getRestaurants(): array
 {
-    return [
-        [
-            'name' => 'CW Coffee Gajah Mada',
-            'image' => 'home/cw-coffee.png',
-            'rating' => '4.7',
-            'reviews' => '980',
-        ],
-        [
-            'name' => 'Mie Gacoan Karya Baru',
-            'image' => 'home/mie-gacoan.png',
-            'rating' => '4.7',
-            'reviews' => '980',
-        ],
-        [
-            'name' => 'KFC Karya Baru',
-            'image' => 'home/KFC.png',
-            'rating' => '4.7',
-            'reviews' => '980',
-        ],
-    ];
+    global $pdo;
+    require_once __DIR__ . '/../config/database.php';
+
+    $statement = $pdo->query(
+        'SELECT name, image_path AS image, rating, review_count AS reviews '
+        . 'FROM restaurants WHERE is_active = 1 ORDER BY id ASC'
+    );
+
+    return $statement->fetchAll();
 }
 
 function getPaymentMethods(): array

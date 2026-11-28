@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../../config/app.php';
 require_once __DIR__ . '/../../middleware/auth.php';
 require_once __DIR__ . '/../../middleware/security-headers.php';
+require_once __DIR__ . '/../../repositories/favorite-repository.php';
 require_once __DIR__ . '/../../repositories/menu-repository.php';
 require_once __DIR__ . '/../../repositories/settings-repository.php';
 require_once __DIR__ . '/../../validations/search-validation.php';
@@ -11,6 +12,11 @@ $searchRequest = getSearchRequest($_GET);
 $searchResult = validateSearch($searchRequest);
 $query = $searchResult['value'];
 $menus = $searchResult['error'] === '' ? getMenus($query) : [];
+$user = getAuthUser();
+$favoriteIds = getFavoriteIds($user === null ? null : (int) $user['id']);
+$returnTo = 'search';
+$favoriteMessage = $_SESSION['favorite_message'] ?? null;
+unset($_SESSION['favorite_message']);
 $currentPage = 'search';
 ?>
 <!DOCTYPE html>
@@ -33,6 +39,12 @@ $currentPage = 'search';
 
             <section class="content-area">
                 <h1 class="page-title">FoodSpot Menu</h1>
+
+                <?php if (is_array($favoriteMessage)): ?>
+                    <p class="favorite-message <?= e($favoriteMessage['type']) ?>" role="<?= $favoriteMessage['type'] === 'error' ? 'alert' : 'status' ?>">
+                        <?= e($favoriteMessage['text'] ?? '') ?>
+                    </p>
+                <?php endif; ?>
 
                 <form class="search-filter-wrapper" method="get" action="<?= e(app_url('pages/search/search-menu.php')) ?>">
                     <label class="search-box">
@@ -59,20 +71,7 @@ $currentPage = 'search';
 
                 <div class="menu-grid">
                     <?php foreach ($menus as $menu): ?>
-                        <article class="menu-card">
-                            <img src="<?= e(app_url('assets/image/' . $menu['image'])) ?>" alt="<?= e($menu['name']) ?>" class="menu-img">
-                            <div class="menu-info">
-                                <h2 class="menu-title"><?= e($menu['name']) ?></h2>
-                                <p class="menu-rating">
-                                    <i class="fa-solid fa-star" aria-hidden="true"></i>
-                                    <?= e($menu['rating']) ?> (<?= e($menu['reviews']) ?>)
-                                </p>
-                                <p class="menu-price"><?= e($menu['price']) ?></p>
-                            </div>
-                            <button class="btn-add" type="button" aria-label="Tambah <?= e($menu['name']) ?> ke keranjang">
-                                <img src="<?= e(app_url('assets/image/search/tombol plus orange.png')) ?>" alt="">
-                            </button>
-                        </article>
+                        <?php require __DIR__ . '/../../components/menu-card.php'; ?>
                     <?php endforeach; ?>
                 </div>
             </section>

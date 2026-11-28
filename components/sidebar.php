@@ -36,7 +36,7 @@ $navText = $navigation[$settings['language'] ?? 'id'] ?? $navigation['id'];
 ?>
 <aside class="sidebar">
     <div class="user-profile">
-        <img src="<?= e(app_url('assets/image/profile/users-profile.png')) ?>" alt="Foto profil">
+        <img src="<?= e(app_url('assets/image/' . ($authUser['profile_photo'] ?? 'profile/users-profile.png'))) ?>" alt="Foto profil">
         <span><?= e($authUser['name'] ?? 'Tamu') ?></span>
     </div>
 
@@ -52,13 +52,13 @@ $navText = $navigation[$settings['language'] ?? 'id'] ?? $navigation['id'];
             <img src="<?= e(app_url('assets/image/shared/user-profile-circle.png')) ?>" alt=""> <?= e($navText['login']) ?>
         </a>
     <?php endif; ?>
-    <a href="#" class="sidebar-menu">
+    <a href="<?= e(app_url('pages/users/badge.php')) ?>" class="sidebar-menu<?= $currentPage === 'badge' ? ' active' : '' ?>">
         <img src="<?= e(app_url('assets/image/shared/diamond.png')) ?>" alt=""> <?= e($navText['badge']) ?>
     </a>
-    <a href="#" class="sidebar-menu">
+    <a href="<?= e(app_url('pages/cart/index.php')) ?>" class="sidebar-menu<?= $currentPage === 'cart' ? ' active' : '' ?>">
         <img src="<?= e(app_url('assets/image/shared/file-edit-02.png')) ?>" alt=""> <?= e($navText['cart']) ?>
     </a>
-    <a href="#" class="sidebar-menu">
+    <a href="<?= e(app_url('pages/users/address.php')) ?>" class="sidebar-menu<?= $currentPage === 'address' ? ' active' : '' ?>">
         <img src="<?= e(app_url('assets/image/shared/discount-star-02-1.png')) ?>" alt=""> <?= e($navText['address']) ?>
     </a>
     <a href="<?= e(app_url('pages/settings/index.php')) ?>" class="sidebar-menu setting<?= $currentPage === 'settings' ? ' active' : '' ?>">
@@ -73,3 +73,4 @@ $navText = $navigation[$settings['language'] ?? 'id'] ?? $navigation['id'];
         </form>
     <?php endif; ?>
 </aside>
+<?php require __DIR__ . '/idle-picker-reminder.php'; ?>

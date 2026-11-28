@@ -39,9 +39,9 @@ $currentPage = 'home';
                         <button class="icon-btn" type="button" aria-label="Notifikasi">
                             <img src="<?= e(app_url('assets/image/home/bell-03.png')) ?>" alt="">
                         </button>
-                        <button class="icon-btn favorite-btn" type="button" aria-label="Favorit">
+                        <a class="icon-btn favorite-btn" href="<?= e(app_url('pages/favorites.php')) ?>" aria-label="Favorit">
                             <i class="fa-solid fa-heart" aria-hidden="true"></i>
-                        </button>
+                        </a>
                     </div>
                 </header>
 

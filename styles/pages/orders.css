@@ -1,0 +1,137 @@
+.orders-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 36px 48px;
+}
+
+.orders-content > h1 {
+    margin: 0 0 20px;
+    color: #171717;
+    font-size: 24px;
+}
+
+.orders-list {
+    width: min(100%, 900px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.order-card {
+    padding: 16px;
+    border: 1px solid #f97316;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.order-card header,
+.order-card footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.order-card header {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e6ddca;
+}
+
+.order-card h2 {
+    margin: 0;
+    color: #171717;
+    font-size: 15px;
+}
+
+.order-card header p {
+    margin: 3px 0 0;
+    color: #777;
+    font-size: 11px;
+}
+
+.order-status {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #e7f6eb;
+    color: #28743a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.order-card ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 12px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.order-card li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    color: #333;
+    font-size: 12px;
+}
+
+.order-card li img {
+    width: 44px;
+    height: 40px;
+    border-radius: 3px;
+    object-fit: cover;
+}
+
+.order-card li strong,
+.order-card footer strong {
+    white-space: nowrap;
+}
+
+.order-card footer {
+    padding-top: 12px;
+    border-top: 1px solid #e6ddca;
+    color: #333;
+    font-size: 13px;
+}
+
+.order-xp {
+    margin-left: auto;
+    color: #c24d0d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.orders-empty {
+    color: #666;
+    font-size: 14px;
+}
+
+.orders-button {
+    display: inline-flex;
+    padding: 10px 16px;
+    border-radius: 4px;
+    background: #f97316;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+body[data-theme='dark'] .orders-content > h1,
+body[data-theme='dark'] .order-card h2,
+body[data-theme='dark'] .order-card li,
+body[data-theme='dark'] .order-card footer {
+    color: #f2f2f2;
+}
+
+body[data-theme='dark'] .order-card {
+    border-color: #555;
+    background: #303030;
+}
+
+@media (max-width: 760px) {
+    .orders-content {
+        padding: 22px 18px 36px;
+    }
+}

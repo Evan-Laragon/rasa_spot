@@ -6,17 +6,21 @@ require_once __DIR__ . '/../../middleware/security-headers.php';
 require_once __DIR__ . '/../../repositories/settings-repository.php';
 
 sessionStart();
+$isAdminRequest = isAdmin();
+$settingsPage = $isAdminRequest ? 'pages/admin/settings.php' : 'pages/settings/index.php';
+$messageKey = $isAdminRequest ? 'admin_message' : 'settings_message';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: ' . app_url('pages/settings/index.php'));
+    header('Location: ' . app_url($settingsPage));
     exit;
 }
 
 if (!isValidCsrfToken($_POST['csrf_token'] ?? null)) {
-    $_SESSION['settings_message'] = [
+    $_SESSION[$messageKey] = [
         'type' => 'error',
+        'text' => 'Sesi formulir kedaluwarsa. Silakan coba lagi.',
     ];
-    header('Location: ' . app_url('pages/settings/index.php'));
+    header('Location: ' . app_url($settingsPage));
     exit;
 }
 
@@ -33,14 +37,16 @@ if ($name === 'notifications' && !isset($_POST['value'])) {
 }
 
 if (!updateSetting($name, $value)) {
-    $_SESSION['settings_message'] = [
+    $_SESSION[$messageKey] = [
         'type' => 'error',
+        'text' => 'Pengaturan tidak valid. Silakan coba lagi.',
     ];
 } else {
-    $_SESSION['settings_message'] = [
+    $_SESSION[$messageKey] = [
         'type' => 'success',
+        'text' => 'Pengaturan berhasil disimpan.',
     ];
 }
 
-header('Location: ' . app_url('pages/settings/index.php'));
+header('Location: ' . app_url($settingsPage));
 exit;

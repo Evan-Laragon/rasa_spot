@@ -44,9 +44,16 @@ $currentPage = 'profile';
 
                 <div class="profile-header-info">
                     <img src="<?= e(app_url('assets/image/' . $userProfile['foto'])) ?>" alt="Foto profil">
-                    <button type="button" class="btn-ganti-foto">
-                        <i class="fa-solid fa-camera" aria-hidden="true"></i> Ganti Foto
-                    </button>
+                    <form class="avatar-upload-form" action="<?= e(app_url('actions/profile/avatar.php')) ?>" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="csrf_token" value="<?= e(getCsrfToken()) ?>">
+                        <input class="avatar-file-input" id="profile-photo-input" type="file" name="avatar" accept="image/jpeg,image/png,image/webp" required>
+                        <label class="btn-ganti-foto" for="profile-photo-input">
+                            <i class="fa-solid fa-camera" aria-hidden="true"></i> Ganti Foto
+                        </label>
+                        <?php if (isset($errors['avatar'])): ?>
+                            <span class="field-error" role="alert"><?= e($errors['avatar']) ?></span>
+                        <?php endif; ?>
+                    </form>
                 </div>
 
                 <form action="<?= e(app_url('actions/profile/update.php')) ?>" method="post" class="profile-form">
@@ -102,5 +109,6 @@ $currentPage = 'profile';
             </main>
         </div>
     </div>
+    <script src="<?= e(app_url('assets/js/profile.js')) ?>" defer></script>
 </body>
 </html>

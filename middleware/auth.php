@@ -53,6 +53,23 @@ function requireAuth(): void
     exit;
 }
 
+function isAdmin(): bool
+{
+    $user = getAuthUser();
+
+    return $user !== null && (int) ($user['is_admin'] ?? 0) === 1;
+}
+
+function requireAdmin(): void
+{
+    if (isAdmin()) {
+        return;
+    }
+
+    header('Location: ' . app_url('pages/admin/login.php'));
+    exit;
+}
+
 function requireGuest(): void
 {
     if (!isLoggedIn()) {

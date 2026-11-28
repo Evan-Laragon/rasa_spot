@@ -83,6 +83,7 @@ unset($_SESSION['errors'], $_SESSION['old'], $_SESSION['success']);
                 </form>
 
                 <p class="auth-switch">Belum punya akun? <a href="<?= e(app_url('pages/auth/register.php')) ?>">Daftar</a></p>
+                <p class="auth-switch">Administrator? <a href="<?= e(app_url('pages/admin/login.php')) ?>">Login Admin</a></p>
             </div>
         </section>
     </main>

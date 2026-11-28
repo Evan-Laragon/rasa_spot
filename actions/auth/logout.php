@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isValidCsrfToken($_POST['csrf_toke
     exit('Permintaan logout tidak valid.');
 }
 
+$redirectUrl = app_url(isAdmin() ? 'pages/admin/login.php' : 'pages/auth/login.php');
 $_SESSION = [];
 
 if (ini_get('session.use_cookies')) {
@@ -27,5 +28,5 @@ if (ini_get('session.use_cookies')) {
 }
 
 session_destroy();
-header('Location: ' . app_url('pages/auth/login.php'));
+header('Location: ' . $redirectUrl);
 exit;

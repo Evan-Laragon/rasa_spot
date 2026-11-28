@@ -52,6 +52,8 @@ if ($errors === []) {
                 'name' => $request['name'],
                 'email' => $request['email'],
                 'phone' => $request['phone'],
+                'profile_photo' => $user['profile_photo'],
+                'is_admin' => (int) ($authUser['is_admin'] ?? 0),
             ];
         }
     } catch (PDOException $exception) {

@@ -1,0 +1,298 @@
+.badge-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 32px 48px;
+}
+
+.badge-title {
+    margin: 0 0 24px;
+    color: #171717;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.level-progress-card {
+    width: min(100%, 900px);
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 18px;
+    border: 1px solid #f97316;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.08);
+}
+
+.level-progress-icon {
+    width: 54px;
+    height: 58px;
+    flex: 0 0 54px;
+    display: grid;
+    place-items: center;
+    color: #ffe083;
+    font-size: 54px;
+    -webkit-text-stroke: 1px #555;
+}
+
+.level-progress-details {
+    min-width: 0;
+    flex: 1;
+}
+
+.level-progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.level-progress-heading h2 {
+    margin: 0;
+    color: #171717;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.xp-count {
+    margin: 2px 0 0;
+    color: #333;
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+.next-level-label {
+    flex: 0 0 auto;
+    color: #171717;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.xp-progress-track {
+    height: 10px;
+    overflow: hidden;
+    margin-top: 5px;
+    border-radius: 999px;
+    background: #bdbdbd;
+}
+
+.xp-progress-fill {
+    height: 100%;
+    display: block;
+    border-radius: inherit;
+    background: #ffe000;
+    transition: width 0.25s ease;
+}
+
+.badge-level-section {
+    width: min(100%, 900px);
+    margin-top: 16px;
+}
+
+.badge-level-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.badge-level-card {
+    min-width: 0;
+    min-height: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 8px;
+    border: 1px solid #f97316;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.08);
+    color: #171717;
+}
+
+.badge-level-icon {
+    position: relative;
+    width: 52px;
+    height: 53px;
+    display: grid;
+    place-items: center;
+    color: #ffe58a;
+    font-size: 46px;
+    -webkit-text-stroke: 1px #777;
+}
+
+.badge-level-card[data-level='2'] .badge-level-icon::after,
+.badge-level-card[data-level='3'] .badge-level-icon::after {
+    position: absolute;
+    top: 14px;
+    left: 17px;
+    color: #f04e50;
+    content: '\f005';
+    font-family: 'Font Awesome 6 Free';
+    font-size: 23px;
+    font-weight: 900;
+    -webkit-text-stroke: 0;
+}
+
+.badge-level-card[data-level='3'] .badge-level-icon::before {
+    position: absolute;
+    top: -4px;
+    right: -7px;
+    z-index: 1;
+    color: #d65ac7;
+    content: '\f005';
+    font-family: 'Font Awesome 6 Free';
+    font-size: 20px;
+    font-weight: 900;
+    -webkit-text-stroke: 1px #555;
+}
+
+.badge-level-card[data-level='4'] .badge-level-icon::before {
+    position: absolute;
+    top: 0;
+    left: -8px;
+    color: #777;
+    content: '+';
+    font-size: 20px;
+    -webkit-text-stroke: 0;
+}
+
+.badge-level-card[data-level='4'] .badge-level-icon::after {
+    position: absolute;
+    right: -8px;
+    bottom: 1px;
+    color: #777;
+    content: '+';
+    font-size: 20px;
+    -webkit-text-stroke: 0;
+}
+
+.badge-level-card > span {
+    color: #171717;
+    font-size: 12px;
+}
+
+.badge-benefits,
+.badge-rewards {
+    width: min(100%, 900px);
+}
+
+.badge-benefits {
+    margin-top: 28px;
+}
+
+.badge-benefits h2,
+.badge-rewards h2 {
+    margin: 0 0 5px;
+    color: #171717;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.badge-benefits ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.badge-benefits li {
+    color: #171717;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.65;
+}
+
+.badge-benefits li::before {
+    content: '- ';
+}
+
+.badge-rewards {
+    margin-top: 26px;
+}
+
+.reward-card {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+    padding: 10px 16px;
+    border: 1px solid #f97316;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.08);
+    color: #171717;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.reward-claim {
+    flex: 0 0 auto;
+    align-self: flex-end;
+    color: #171717;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+body[data-theme='dark'] .badge-title,
+body[data-theme='dark'] .level-progress-heading h2,
+body[data-theme='dark'] .next-level-label,
+body[data-theme='dark'] .xp-count,
+body[data-theme='dark'] .badge-benefits h2,
+body[data-theme='dark'] .badge-rewards h2,
+body[data-theme='dark'] .badge-benefits li,
+body[data-theme='dark'] .badge-level-card > span,
+body[data-theme='dark'] .reward-card,
+body[data-theme='dark'] .reward-claim {
+    color: #f2f2f2;
+}
+
+body[data-theme='dark'] .level-progress-card,
+body[data-theme='dark'] .badge-level-card,
+body[data-theme='dark'] .reward-card {
+    border-color: #555;
+    background: #303030;
+}
+
+@media (max-width: 560px) {
+    .badge-content {
+        padding: 22px 18px 36px;
+    }
+
+    .level-progress-card {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .level-progress-icon {
+        width: 42px;
+        height: 46px;
+        flex-basis: 42px;
+        font-size: 42px;
+    }
+
+    .level-progress-heading h2 {
+        font-size: 17px;
+    }
+
+    .next-level-label {
+        font-size: 14px;
+    }
+
+    .badge-level-grid {
+        gap: 10px;
+    }
+
+    .reward-card {
+        align-items: flex-start;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .badge-level-grid {
+        grid-template-columns: 1fr;
+    }
+}
