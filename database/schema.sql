@@ -172,3 +172,22 @@ CREATE TABLE IF NOT EXISTS user_favorites (
 ) ENGINE=InnoDB
   DEFAULT CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS restaurant_reviews (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    restaurant_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    rating TINYINT UNSIGNED NOT NULL,
+    review_text VARCHAR(1000) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY restaurant_reviews_restaurant_created_index (restaurant_id, created_at),
+    KEY restaurant_reviews_user_index (user_id),
+    CONSTRAINT restaurant_reviews_rating_check CHECK (rating BETWEEN 1 AND 5),
+    CONSTRAINT restaurant_reviews_restaurant_id_foreign
+        FOREIGN KEY (restaurant_id) REFERENCES restaurants (id) ON DELETE CASCADE,
+    CONSTRAINT restaurant_reviews_user_id_foreign
+        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB
+  DEFAULT CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;

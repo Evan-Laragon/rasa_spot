@@ -165,6 +165,10 @@
     color: #555555;
 }
 
+.menu-rating i {
+    color: #f59e0b;
+}
+
 .menu-price {
     margin: 1px 0 0;
     color: #1a1a1a;
@@ -198,24 +202,142 @@
 
 .favorites-content {
     min-width: 0;
+    gap: 14px;
+    padding: 14px 20px 24px;
 }
 
-.favorites-header {
+.favorites-tabs {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    flex: 0 0 54px;
+    align-items: stretch;
+    justify-content: center;
+    border-bottom: 1px solid #1a1a1a;
 }
 
-.favorites-eyebrow,
+.favorites-tab {
+    min-width: 150px;
+    display: grid;
+    place-items: center;
+    padding: 8px 22px;
+    color: #1a1a1a;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.favorites-tab + .favorites-tab {
+    border-left: 1px solid #1a1a1a;
+}
+
+.favorites-tab.active {
+    color: #f97316;
+    box-shadow: inset 0 -3px #f97316;
+}
+
 .favorites-count {
     margin: 0;
     color: #666;
-    font-size: 13px;
+    font-size: 11px;
 }
 
-.favorites-header .page-title {
-    margin-top: 2px;
+.favorite-restaurant-grid {
+    display: grid;
+}
+
+.favorite-restaurant-grid,
+.menu-grid.favorites-menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.favorite-foodspot-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #d5d5d5;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.favorite-foodspot-image {
+    display: block;
+    height: 74px;
+}
+
+.favorite-foodspot-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.favorite-foodspot-heart {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    margin: 0;
+}
+
+.favorite-remove-button {
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: #ef3434;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.favorite-foodspot-info {
+    display: grid;
+    gap: 2px;
+    padding: 5px 7px 6px;
+}
+
+.favorite-foodspot-info > a {
+    overflow: hidden;
+    color: #1a1a1a;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.favorite-foodspot-info p {
+    margin: 0;
+    color: #555;
+    font-size: 9px;
+}
+
+.favorite-foodspot-info p i {
+    color: #f59e0b;
+}
+
+.favorite-foodspot-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #555;
+    font-size: 9px;
+}
+
+.favorite-foodspot-bottom > a {
+    width: 19px;
+    height: 19px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 4px;
+    background: #f97316;
+    color: #fff;
+    font-size: 9px;
+    cursor: pointer;
 }
 
 .favorites-browse-link {
@@ -248,7 +370,7 @@
 
 .favorites-empty {
     display: flex;
-    min-height: 300px;
+    min-height: 220px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -292,10 +414,15 @@ body[data-theme="dark"] .favorites-empty h2 {
     .menu-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .favorite-restaurant-grid,
+    .menu-grid.favorites-menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 560px) {
-    .content-area {
+    .content-area:not(.favorites-content) {
         padding: 20px;
     }
 
@@ -308,16 +435,90 @@ body[data-theme="dark"] .favorites-empty h2 {
         justify-content: center;
     }
 
-    .menu-grid {
+    .favorite-restaurant-grid,
+    .menu-grid.favorites-menu-grid {
         grid-template-columns: 1fr;
     }
 
-    .menu-card {
-        max-width: none;
+    .favorites-tabs {
+        flex-basis: 48px;
     }
 
-    .favorites-header {
-        align-items: flex-start;
-        flex-direction: column;
+    .favorites-tab {
+        min-width: 120px;
     }
+
+    .menu-grid:not(.favorites-menu-grid) {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-grid:not(.favorites-menu-grid) .menu-card {
+        max-width: none;
+    }
+}
+
+.menu-grid.favorites-menu-grid .menu-card {
+    max-width: none;
+    height: 132px;
+    border-radius: 8px;
+}
+
+.menu-grid.favorites-menu-grid .menu-favorite-form {
+    top: 4px;
+    right: 4px;
+}
+
+.menu-grid.favorites-menu-grid .menu-favorite-button {
+    width: 22px;
+    height: 22px;
+    background: transparent;
+    color: #ef3434;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.menu-grid.favorites-menu-grid .menu-card img.menu-img {
+    height: 70px;
+}
+
+.menu-grid.favorites-menu-grid .menu-info {
+    gap: 1px;
+    padding: 4px 6px;
+}
+
+.menu-grid.favorites-menu-grid .menu-title {
+    overflow: hidden;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.menu-grid.favorites-menu-grid .menu-rating {
+    gap: 2px;
+    font-size: 9px;
+}
+
+.menu-grid.favorites-menu-grid .menu-price {
+    font-size: 9px;
+}
+
+.menu-grid.favorites-menu-grid .btn-add {
+    right: 5px;
+    bottom: 5px;
+    width: 18px;
+    height: 18px;
+}
+
+body[data-theme="dark"] .favorite-foodspot-card {
+    border-color: #555;
+    background: #303030;
+}
+
+body[data-theme="dark"] .favorite-foodspot-info > a,
+body[data-theme="dark"] .favorites-tab {
+    color: #f2f2f2;
+}
+
+body[data-theme="dark"] .favorites-tab.active {
+    color: #ff9a4d;
 }

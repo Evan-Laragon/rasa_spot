@@ -53,7 +53,7 @@ $currentPage = 'home';
                     <h1 class="section-title" id="restaurant-heading">Pilih Restoran</h1>
                     <div class="resto-grid">
                         <?php foreach ($restaurants as $restaurant): ?>
-                            <article class="resto-card">
+                            <a class="resto-card" href="<?= e(app_url('pages/foodspot-detail.php?id=' . (int) $restaurant['id'])) ?>" aria-label="Lihat detail <?= e($restaurant['name']) ?>">
                                 <img src="<?= e(app_url('assets/image/' . $restaurant['image'])) ?>" alt="<?= e($restaurant['name']) ?>">
                                 <div class="resto-info">
                                     <h2 class="resto-title"><?= e($restaurant['name']) ?></h2>
@@ -62,7 +62,7 @@ $currentPage = 'home';
                                         <?= e($restaurant['rating']) ?> (<?= e($restaurant['reviews']) ?> ulasan)
                                     </p>
                                 </div>
-                            </article>
+                            </a>
                         <?php endforeach; ?>
                     </div>
                 </section>

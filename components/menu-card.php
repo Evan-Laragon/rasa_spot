@@ -13,6 +13,9 @@ $favoriteLabel = $isFavorite
         <input type="hidden" name="product_id" value="<?= e($menu['id']) ?>">
         <input type="hidden" name="operation" value="<?= e($favoriteOperation) ?>">
         <input type="hidden" name="return_to" value="<?= e($returnTo) ?>">
+        <?php if ($returnTo === 'favorites'): ?>
+            <input type="hidden" name="return_tab" value="menu">
+        <?php endif; ?>
         <?php if ($returnTo === 'search'): ?>
             <input type="hidden" name="return_query" value="<?= e($query ?? '') ?>">
         <?php endif; ?>
